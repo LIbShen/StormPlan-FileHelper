@@ -1,0 +1,49 @@
+/* Light Theme */
+.theme-light {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f8f9fa;
+  
+  --text-primary: #1a1a2e;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+  
+  --border-color: #e5e7eb;
+  
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-light: rgba(59, 130, 246, 0.1);
+  
+  --hover-bg: #f3f4f6;
+  --input-bg: #ffffff;
+}
+
+/* Dark Theme */
+.theme-dark {
+  --bg-primary: #0d0d14;
+  --bg-secondary: #151520;
+  --bg-tertiary: #1a1a28;
+  
+  --text-primary: #e8e8ed;
+  --text-secondary: #a0a0b0;
+  --text-tertiary: #606070;
+  
+  --border-color: #2a2a3a;
+  
+  --primary-color: #4a90f5;
+  --primary-hover: #5aa0ff;
+  --primary-light: rgba(74, 144, 245, 0.15);
+  
+  --hover-bg: #252535;
+  --input-bg: #1a1a28;
+}
+
+.theme-dark .analysis-card.highlight {
+  background: rgba(74, 144, 245, 0.15);
+  border-color: rgba(74, 144, 245, 0.4);
+}
+
+.theme-dark .btn-theme.active {
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}

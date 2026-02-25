@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileHelper - 文件助手</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="theme-light">
+  <div class="app-container">
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo">📁 FileHelper</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-page="main">
+          <span>🏠</span>
+          <span data-i18n="nav.main">文件管理</span>
+        </button>
+        <button class="nav-btn" data-page="uninstall">
+          <span>🗑️</span>
+          <span data-i18n="nav.uninstall">应用卸载</span>
+        </button>
+        <button class="nav-btn" data-page="settings">
+          <span>⚙️</span>
+          <span data-i18n="nav.settings">设置</span>
+        </button>
+      </nav>
+      <div class="header-right">
+        <button class="icon-btn" id="btn-toggle-theme" title="切换主题">🌙</button>
+        <button class="icon-btn" id="btn-toggle-lang" title="切换语言">中/EN</button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- 主页面：文件管理 + AI分析 -->
+      <section class="page active" id="page-main">
+        <div class="main-layout">
+          <!-- 主区域：文件浏览 -->
+          <div class="panel panel-main">
+            <div class="file-browser-wrapper">
+              <div class="folder-tree-panel" id="folder-tree-panel">
+                <div class="folder-tree-header">文件夹</div>
+                <div class="folder-tree" id="folder-tree">
+                  <div class="empty-hint"><span>📁</span><p>请先选择根文件夹</p></div>
+                </div>
+              </div>
+              <div class="resize-handle vertical" id="resize-handle"></div>
+              <div class="file-list-panel" id="file-list-panel">
+                <div class="panel-toolbar">
+                  <input type="text" id="input-path" readonly placeholder="选择文件夹..." class="path-input">
+                  <button class="btn btn-sm" id="btn-browse">选择</button>
+                  <button class="btn btn-sm btn-primary" id="btn-analyze-folder">🤖 深度分析</button>
+                </div>
+                <div class="breadcrumb" id="breadcrumb">
+                  <span class="breadcrumb-item">请选择文件夹</span>
+                </div>
+                <div class="file-list" id="file-list">
+                  <div class="empty-hint">
+                    <span>📂</span>
+                    <p>请在左侧选择文件夹</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="sidebar-toggle" id="btn-toggle-sidebar" title="显示分析结果">📊</button>
+          </div>
+          
+          <!-- 可折叠侧边栏 -->
+          <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-tabs">
+                <button class="tab active" data-tab="analysis">📊 分析</button>
+                <button class="tab" data-tab="chat">💬 对话</button>
+              </div>
+              <button class="btn-close" id="btn-close-sidebar" title="关闭">×</button>
+            </div>
+            <div class="sidebar-content">
+              <div class="tab-content active" id="tab-analysis">
+                <div class="analysis-content" id="analysis-result">
+                  <div class="empty-hint">
+                    <span>📊</span>
+                    <p>选择文件夹后点击"深度分析"</p>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-content" id="tab-chat">
+                <div class="chat-messages" id="chat-messages">
+                  <div class="chat-empty">
+                    <span>💬</span>
+                    <p>先进行深度分析，然后可以向我提问</p>
+                  </div>
+                </div>
+                <div class="chat-input-area">
+                  <input type="text" id="chat-input" placeholder="输入问题，如：这个文件能删除吗？" disabled>
+                  <button class="btn btn-sm btn-primary" id="btn-send-chat" disabled>发送</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+          <div class="status-item">
+            <span class="status-icon">📊</span>
+            <span>已扫描: <strong id="stat-files">0</strong></span>
+          </div>
+          <div class="status-item">
+            <span class="status-icon">✅</span>
+            <span>安全: <strong id="stat-safe">0</strong></span>
+          </div>
+          <div class="status-item">
+            <span class="status-icon">⚠️</span>
+            <span>警告: <strong id="stat-warning">0</strong></span>
+          </div>
+          <div class="status-item">
+            <span class="status-icon">🗑️</span>
+            <span>已删除: <strong id="stat-deleted">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 应用卸载页面 - 双列布局 -->
+      <section class="page" id="page-uninstall">
+        <div class="uninstall-layout">
+          <!-- 左侧：应用列表 -->
+          <div class="panel panel-app-list">
+            <div class="panel-header">
+              <h2>📦 <span data-i18n="uninstall.appList">应用列表</span></h2>
+              <input type="text" id="input-search-apps" placeholder="搜索应用..." class="search-input">
+            </div>
+            <div class="app-list-content" id="app-list">
+              <div class="loading-hint">
+                <span>⏳</span>
+                <p data-i18n="uninstall.loading">加载中...</p>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <span id="app-count">共 0 个应用</span>
+            </div>
+          </div>
+
+          <!-- 右侧：应用详情 -->
+          <div class="panel panel-app-detail">
+            <div class="panel-header">
+              <h2>📋 <span data-i18n="uninstall.appDetail">应用详情</span></h2>
+            </div>
+            <div class="app-detail-content" id="app-detail">
+              <div class="empty-hint">
+                <span>📋</span>
+                <p data-i18n="uninstall.selectApp">从左侧选择一个应用查看详情</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设置页面 - 左导航+右内容 -->
+      <section class="page" id="page-settings">
+        <div class="settings-layout">
+          <!-- 左侧导航 -->
+          <div class="settings-nav">
+            <button class="settings-nav-item active" data-section="ai">
+              <span>🤖</span>
+              <span data-i18n="settings.aiService">AI 服务</span>
+            </button>
+            <button class="settings-nav-item" data-section="ui">
+              <span>🎨</span>
+              <span data-i18n="settings.uiSettings">界面设置</span>
+            </button>
+            <button class="settings-nav-item" data-section="about">
+              <span>ℹ️</span>
+              <span data-i18n="settings.about">关于</span>
+            </button>
+          </div>
+
+          <!-- 右侧内容 -->
+          <div class="settings-content">
+            <!-- AI 服务设置 -->
+            <div class="settings-section active" id="settings-ai">
+              <h2>🤖 <span data-i18n="settings.aiService">AI 服务</span></h2>
+              
+              <!-- 当前配置状态 -->
+              <div class="settings-card">
+                <div class="current-config">
+                  <div class="config-label" data-i18n="settings.currentConfig">当前配置</div>
+                  <div class="config-info" id="current-ai-config">
+                    <span class="config-provider">NVIDIA NIM</span>
+                    <span class="config-model">meta/llama-3.1-8b-instruct</span>
+                    <span class="config-status status-configured">✅ 已配置</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 服务商选择 -->
+              <div class="settings-card">
+                <h3 data-i18n="settings.selectProvider">选择服务商</h3>
+                <div class="provider-grid">
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="nvidia" checked>
+                    <div class="provider-card">
+                      <span class="provider-icon">🟢</span>
+                      <span class="provider-name">NVIDIA NIM</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="openai">
+                    <div class="provider-card">
+                      <span class="provider-icon">🟣</span>
+                      <span class="provider-name">OpenAI</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="anthropic">
+                    <div class="provider-card">
+                      <span class="provider-icon">🟠</span>
+                      <span class="provider-name">Anthropic</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="deepseek">
+                    <div class="provider-card">
+                      <span class="provider-icon">🔵</span>
+                      <span class="provider-name">DeepSeek</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="gemini">
+                    <div class="provider-card">
+                      <span class="provider-icon">🟡</span>
+                      <span class="provider-name">Gemini</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="moonshot">
+                    <div class="provider-card">
+                      <span class="provider-icon">🌙</span>
+                      <span class="provider-name">Moonshot</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="ollama">
+                    <div class="provider-card">
+                      <span class="provider-icon">🦙</span>
+                      <span class="provider-name">Ollama</span>
+                    </div>
+                  </label>
+                  <label class="provider-option">
+                    <input type="radio" name="ai-provider" value="custom">
+                    <div class="provider-card">
+                      <span class="provider-icon">⚙️</span>
+                      <span class="provider-name">自定义</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- API 配置 -->
+              <div class="settings-card">
+                <h3 data-i18n="settings.apiConfig">API 配置</h3>
+                
+                <div class="form-group">
+                  <label data-i18n="settings.apiKey">API Key</label>
+                  <div class="input-with-btn">
+                    <input type="password" id="input-api-key" placeholder="输入 API Key...">
+                    <button class="btn btn-sm" id="btn-toggle-key">👁️</button>
+                    <button class="btn btn-sm btn-primary" id="btn-test-ai">测试</button>
+                  </div>
+                </div>
+
+                <div class="form-group" id="custom-endpoint-group" style="display:none;">
+                  <label data-i18n="settings.customEndpoint">自定义端点</label>
+                  <input type="text" id="custom-endpoint" placeholder="https://api.xxx.com/v1/chat/completions">
+                </div>
+
+                <div class="form-group">
+                  <label data-i18n="settings.modelName">模型名称</label>
+                  <input type="text" id="input-model" placeholder="输入模型名称...">
+                  <div class="model-hint">如: gpt-4, claude-3-opus, deepseek-chat 等</div>
+                </div>
+              </div>
+
+              <!-- 保存按钮 -->
+              <div class="settings-actions">
+                <button class="btn btn-primary" id="btn-save-settings">💾 <span data-i18n="settings.save">保存配置</span></button>
+              </div>
+            </div>
+
+            <!-- 界面设置 -->
+            <div class="settings-section" id="settings-ui">
+              <h2>🎨 <span data-i18n="settings.uiSettings">界面设置</span></h2>
+              
+              <div class="settings-card">
+                <h3 data-i18n="settings.language">语言</h3>
+                <div class="form-group">
+                  <select id="select-language">
+                    <option value="zh-CN">简体中文</option>
+                    <option value="en-US">English</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="settings-card">
+                <h3 data-i18n="settings.theme">主题</h3>
+                <div class="theme-selector">
+                  <label class="theme-option">
+                    <input type="radio" name="theme" value="light" checked>
+                    <div class="theme-card">
+                      <span class="theme-preview light"></span>
+                      <span class="theme-name">☀️ <span data-i18n="settings.lightTheme">亮色</span></span>
+                    </div>
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="theme" value="dark">
+                    <div class="theme-card">
+                      <span class="theme-preview dark"></span>
+                      <span class="theme-name">🌙 <span data-i18n="settings.darkTheme">暗色</span></span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- 关于 -->
+            <div class="settings-section" id="settings-about">
+              <h2>ℹ️ <span data-i18n="settings.about">关于</span></h2>
+              
+              <div class="settings-card about-card">
+                <div class="about-logo">📁</div>
+                <h3 class="about-title">FileHelper</h3>
+                <p class="about-version">v1.0.0</p>
+                <p class="about-desc" data-i18n="settings.appDesc">智能文件管理助手，帮助您安全地管理电脑文件</p>
+                
+                <div class="about-links">
+                  <div class="about-info">
+                    <span data-i18n="settings.author">作者</span>
+                    <span>FileHelper Team</span>
+                  </div>
+                  <div class="about-info">
+                    <span data-i18n="settings.license">许可</span>
+                    <span>MIT License</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 模态框 -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">标题</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
